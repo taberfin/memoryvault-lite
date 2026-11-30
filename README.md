@@ -2,6 +2,8 @@
 
 **Long-term memory for Claude Code – in an Obsidian vault you own.**
 
+<p align="center"><img src="assets/demo.svg" alt="Illustration: a new Claude Code chat that already knows the project" width="760"></p>
+
 Claude Code starts every chat from zero. MemoryVault Lite fixes that with one small `SessionStart` hook: at the start of every chat, Claude reads your rules, your project overview and your latest session notes from a plain Markdown folder. Claude then logs each working session there itself.
 
 No database, no server, no dependencies: just `bash` and Markdown files you can read and edit in Obsidian (or any editor).
@@ -78,7 +80,9 @@ Lite remembers your **projects**. The full version also learns **how you work**:
 | PDF guide with troubleshooting | – | ✅ |
 | English **and** German version | – | ✅ |
 
-👉 **[Get MemoryVault](https://taberfin.gumroad.com/l/memoryvault)**
+👉 **[Get MemoryVault](https://taberfin.gumroad.com/l/memoryvault/LAUNCH)** – 30% off for the first 20 buyers (code `LAUNCH`, applied via the link)
+
+📄 Bonus: free **[Claude Code cheat sheet](https://taberfin.gumroad.com/l/claude-code-cheat-sheet)** (PDF, 2 pages) · [Deutsch](https://taberfin.gumroad.com/l/claude-code-spickzettel)
 
 ---
 
