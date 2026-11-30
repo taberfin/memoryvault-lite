@@ -1,0 +1,90 @@
+# MemoryVault Lite
+
+**Long-term memory for Claude Code – in an Obsidian vault you own.**
+
+Claude Code starts every chat from zero. MemoryVault Lite fixes that with one small `SessionStart` hook: at the start of every chat, Claude reads your rules, your project overview and your latest session notes from a plain Markdown folder. Claude then logs each working session there itself.
+
+No database, no server, no dependencies: just `bash` and Markdown files you can read and edit in Obsidian (or any editor).
+
+```
+Claude-Memory/
+├── CLAUDE.md      rules Claude follows (log sessions, update overview)
+├── Overview.md    projects, decisions, open items
+└── Sessions/      one note per working session
+```
+
+## How it works
+
+| When | What happens |
+|---|---|
+| Chat starts | The hook prints `CLAUDE.md`, `Overview.md` and the last 3 session notes. Claude Code adds that to the context. |
+| While working | Following `CLAUDE.md`, Claude creates a session note and keeps `Overview.md` up to date. |
+| Next chat | Claude already knows what happened last time. |
+
+## Setup (macOS / Linux, about 2 minutes)
+
+**1. Copy the vault template** wherever you like:
+```bash
+cp -R vault ~/Documents/Claude-Memory
+```
+
+**2. Install the hook:**
+```bash
+mkdir -p ~/.claude/hooks
+cp memoryvault-lite.sh ~/.claude/hooks/
+chmod +x ~/.claude/hooks/memoryvault-lite.sh
+```
+If your vault is not at `~/Documents/Claude-Memory`, edit the `VAULT=` line at the top of the script.
+
+**3. Register it** in `~/.claude/settings.json` (merge with existing `hooks` if you have some):
+```json
+{
+  "hooks": {
+    "SessionStart": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash ~/.claude/hooks/memoryvault-lite.sh 2>/dev/null || true",
+            "timeout": 15
+          }
+        ]
+      }
+    ]
+  }
+}
+```
+
+**4. Start a new chat** in Claude Code and ask: *"What do you know about my projects?"*
+
+Optional: open the folder in [Obsidian](https://obsidian.md) as a vault to browse and link your notes.
+
+## Tips
+- Only the overview and the latest sessions are loaded, so the context stays small. Change the number with `MEMORYVAULT_SESSIONS=5`.
+- Vault on an external drive? If it's not connected, the hook does nothing.
+- **Don't put secrets in the vault.** Whatever the hook prints is sent to the model like any chat message.
+
+## Want Claude to actually get to know you?
+
+Lite remembers your **projects**. The full version also learns **how you work**:
+
+| | Lite (free) | [MemoryVault](https://taberfin.gumroad.com/l/memoryvault) |
+|---|:---:|:---:|
+| Loads overview + latest sessions at startup | ✅ | ✅ |
+| **Profile `About me.md`**: Claude records your preferences, corrections and working style and follows them in every chat | – | ✅ |
+| Reminder hook if Claude forgets to log a session | – | ✅ |
+| One-command installer (backs up settings, never overwrites notes) + uninstaller | – | ✅ |
+| Templates for sessions, projects, knowledge notes | – | ✅ |
+| PDF guide with troubleshooting | – | ✅ |
+| English **and** German version | – | ✅ |
+
+👉 **[Get MemoryVault](https://taberfin.gumroad.com/l/memoryvault)**
+
+---
+
+### Deutsch (kurz)
+Claude Code vergisst nach jedem Chat alles. MemoryVault Lite lädt beim Start deine Regeln, die Projektübersicht und die letzten Sessions aus einem Obsidian-Vault. Die Einrichtung steht oben. Die **Vollversion auf Deutsch**, mit Profil „Über mich“, Installer und Anleitung, gibt es [hier](https://taberfin.gumroad.com/l/memoryvault).
+
+---
+
+MIT License · MemoryVault is an independent project and is not affiliated with Anthropic. "Claude" and "Claude Code" are trademarks of Anthropic.
