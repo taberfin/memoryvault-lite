@@ -84,6 +84,32 @@ Optional: open the folder in [Obsidian](https://obsidian.md) as a vault to brows
 - Vault on an external drive? If it's not connected, the hook does nothing.
 - **Don't put secrets in the vault.** Whatever the hook prints is sent to the model like any chat message.
 
+## Example prompts
+
+Once the hook is running, try these in a new chat:
+1. *"What do you know about my projects?"* – Claude summarizes `Overview.md`.
+2. *"What did we do last session, and what's still open?"* – Claude reads the latest session note.
+3. *"Log this session and update the overview."* – Claude writes a note to `Sessions/` and updates `Overview.md`.
+
+## What it does on your machine
+
+- Runs one local `bash` script at the start of each chat. It only **reads** `CLAUDE.md`, `Overview.md` and the newest files in `Sessions/` from the folder you choose, and prints them.
+- No network access, no telemetry, no data collection. Nothing leaves your computer except what Claude Code itself sends to the model as part of the chat.
+- Notes are only written by Claude, following the rules in your `CLAUDE.md` – you can read and edit every file.
+
+## Troubleshooting
+
+| Problem | Fix |
+|---|---|
+| Claude doesn't know anything at chat start | Check that the vault exists at `~/Documents/Claude-Memory` or that `MEMORYVAULT_DIR` points to it. Start a **new** chat after installing. |
+| Hook runs but no session notes appear | Make sure `Sessions/` exists and contains `.md` files. Ask Claude to *"log this session"*. |
+| Too much context loaded | Lower `MEMORYVAULT_SESSIONS` (default 3). |
+| Test the hook by hand | `MEMORYVAULT_DIR=~/Documents/Claude-Memory bash memoryvault-lite.sh` should print your notes. |
+
+## Support
+
+Questions or bugs: please open a [GitHub issue](https://github.com/taberfin/memoryvault-lite/issues).
+
 ## Want Claude to actually get to know you?
 
 Lite remembers your **projects**. The full version also learns **how you work**:
