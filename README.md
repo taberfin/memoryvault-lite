@@ -23,7 +23,25 @@ Claude-Memory/
 | While working | Following `CLAUDE.md`, Claude creates a session note and keeps `Overview.md` up to date. |
 | Next chat | Claude already knows what happened last time. |
 
-## Setup (macOS / Linux, about 2 minutes)
+## Quick install as a Claude Code plugin
+
+**1. Add the plugin** (inside Claude Code):
+```
+/plugin marketplace add taberfin/memoryvault-lite
+/plugin install memoryvault-lite@taberfin
+```
+
+**2. Create your vault** from the template:
+```bash
+git clone --depth 1 https://github.com/taberfin/memoryvault-lite /tmp/mvl && cp -R /tmp/mvl/vault ~/Documents/Claude-Memory
+```
+Vault somewhere else? Set `export MEMORYVAULT_DIR=/path/to/vault` in your shell profile.
+
+**3. Start a new chat** and ask: *"What do you know about my projects?"*
+
+Prefer to install by hand? Follow the manual setup below.
+
+## Manual setup (macOS / Linux, about 2 minutes)
 
 **1. Copy the vault template** wherever you like:
 ```bash
