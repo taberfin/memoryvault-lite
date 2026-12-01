@@ -1,0 +1,17 @@
+{
+  "name": "taberfin",
+  "owner": {
+    "name": "taberfin",
+    "url": "https://github.com/taberfin"
+  },
+  "plugins": [
+    {
+      "name": "memoryvault-lite",
+      "source": "./",
+      "description": "Long-term memory for Claude Code in an Obsidian vault you own (SessionStart hook, plain Markdown).",
+      "version": "1.0.0",
+      "license": "MIT",
+      "category": "productivity"
+    }
+  ]
+}
