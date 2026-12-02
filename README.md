@@ -114,7 +114,7 @@ Questions or bugs: please open a [GitHub issue](https://github.com/taberfin/memo
 
 Lite remembers your **projects**. The full version also learns **how you work**:
 
-| | Lite (free) | [MemoryVault](https://taberfin.gumroad.com/l/memoryvault) |
+| | Lite (free) | [MemoryVault](https://gum.co/u/oqfdogoi) |
 |---|:---:|:---:|
 | Loads overview + latest sessions at startup | ✅ | ✅ |
 | **Profile `About me.md`**: Claude records your preferences, corrections and working style and follows them in every chat | – | ✅ |
@@ -124,14 +124,14 @@ Lite remembers your **projects**. The full version also learns **how you work**:
 | PDF guide with troubleshooting | – | ✅ |
 | English **and** German version | – | ✅ |
 
-👉 **[Get MemoryVault](https://taberfin.gumroad.com/l/memoryvault/LAUNCH)** – 30% off for the first 20 buyers (code `LAUNCH`, applied via the link)
+👉 **[Get MemoryVault](https://taberfin.gumroad.com/l/memoryvault/LAUNCH?utm_source=github&utm_medium=readme&utm_campaign=fokus-dez)** – 30% off for the first 20 buyers (code `LAUNCH`, applied via the link)
 
-📄 Bonus: free **[Claude Code cheat sheet](https://taberfin.gumroad.com/l/claude-code-cheat-sheet)** (PDF, 2 pages) · [Deutsch](https://taberfin.gumroad.com/l/claude-code-spickzettel)
+📄 Bonus: free **[Claude Code cheat sheet](https://gum.co/u/fiwki3md)** (PDF, 2 pages) · [Deutsch](https://taberfin.gumroad.com/l/claude-code-spickzettel?utm_source=github&utm_medium=readme&utm_campaign=fokus-dez)
 
 ---
 
 ### Deutsch (kurz)
-Claude Code vergisst nach jedem Chat alles. MemoryVault Lite lädt beim Start deine Regeln, die Projektübersicht und die letzten Sessions aus einem Obsidian-Vault. Die Einrichtung steht oben. Die **Vollversion auf Deutsch**, mit Profil „Über mich“, Installer und Anleitung, gibt es [hier](https://taberfin.gumroad.com/l/memoryvault).
+Claude Code vergisst nach jedem Chat alles. MemoryVault Lite lädt beim Start deine Regeln, die Projektübersicht und die letzten Sessions aus einem Obsidian-Vault. Die Einrichtung steht oben. Die **Vollversion auf Deutsch**, mit Profil „Über mich“, Installer und Anleitung, gibt es [hier](https://gum.co/u/oqfdogoi).
 
 ---
 
