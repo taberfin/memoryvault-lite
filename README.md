@@ -19,7 +19,7 @@ Claude-Memory/
 
 | When | What happens |
 |---|---|
-| Chat starts | The hook prints `CLAUDE.md`, `Overview.md` and the last 3 session notes. Claude Code adds that to the context. |
+| Chat starts | The hook prints `CLAUDE.md`, `Overview.md` and the last session's result, plus a one-line index of all other notes. Claude opens a note when it matters. |
 | While working | Following `CLAUDE.md`, Claude creates a session note and keeps `Overview.md` up to date. |
 | Next chat | Claude already knows what happened last time. |
 
@@ -79,8 +79,14 @@ If your vault is not at `~/Documents/Claude-Memory`, edit the `VAULT=` line at t
 
 Optional: open the folder in [Obsidian](https://obsidian.md) as a vault to browse and link your notes.
 
+## What's new in 1.1
+- **Compact memory:** instead of dumping the last 3 sessions, the hook loads the last result plus a one-line index of every note, so the vault can grow for months without eating your context. Claude Code shows hook output above ~10,000 characters only as a short preview – 1.1 always stays below that.
+- **Folder-aware:** notes that mention the folder you're working in are listed first.
+- **`/memoryvault-lite:tidy`** keeps the vault small.
+
 ## Tips
-- Only the overview and the latest sessions are loaded, so the context stays small. Change the number with `MEMORYVAULT_SESSIONS=5`.
+- **The start context never grows past ~9,600 bytes.** Older notes appear only as index lines (from a `summary:` line in the frontmatter, or the first line under `## Result`). Change the limit with `MEMORYVAULT_BUDGET`, the number of indexed sessions with `MEMORYVAULT_INDEX_SESSIONS`.
+- Run `/memoryvault-lite:tidy` once a week (or when you see "truncated"): Claude adds missing summaries, shortens `Overview.md` and archives old sessions. Nothing is deleted.
 - Vault on an external drive? If it's not connected, the hook does nothing.
 - **Don't put secrets in the vault.** Whatever the hook prints is sent to the model like any chat message.
 
@@ -114,9 +120,10 @@ Questions or bugs: please open a [GitHub issue](https://github.com/taberfin/memo
 
 Lite remembers your **projects**. The full version also learns **how you work**:
 
-| | Lite (free) | [MemoryVault](https://gum.co/u/oqfdogoi) |
+| | Lite (free) | [MemoryVault](https://taberfin.gumroad.com/l/memoryvault) |
 |---|:---:|:---:|
-| Loads overview + latest sessions at startup | ✅ | ✅ |
+| Compact start context: overview + last result + index, hard 9.6 KB budget | ✅ | ✅ |
+| `tidy` command to keep the vault small | ✅ | ✅ |
 | **Profile `About me.md`**: Claude records your preferences, corrections and working style and follows them in every chat | – | ✅ |
 | Reminder hook if Claude forgets to log a session | – | ✅ |
 | One-command installer (backs up settings, never overwrites notes) + uninstaller | – | ✅ |
@@ -124,14 +131,14 @@ Lite remembers your **projects**. The full version also learns **how you work**:
 | PDF guide with troubleshooting | – | ✅ |
 | English **and** German version | – | ✅ |
 
-👉 **[Get MemoryVault](https://taberfin.gumroad.com/l/memoryvault/LAUNCH?utm_source=github&utm_medium=readme&utm_campaign=fokus-dez)** – 30% off for the first 20 buyers (code `LAUNCH`, applied via the link)
+👉 **[Get MemoryVault](https://taberfin.gumroad.com/l/memoryvault/LAUNCH)** – 30% off for the first 20 buyers (code `LAUNCH`, applied via the link)
 
-📄 Bonus: free **[Claude Code cheat sheet](https://gum.co/u/fiwki3md)** (PDF, 2 pages) · [Deutsch](https://taberfin.gumroad.com/l/claude-code-spickzettel?utm_source=github&utm_medium=readme&utm_campaign=fokus-dez)
+📄 Bonus: free **[Claude Code cheat sheet](https://taberfin.gumroad.com/l/claude-code-cheat-sheet)** (PDF, 2 pages) · [Deutsch](https://taberfin.gumroad.com/l/claude-code-spickzettel)
 
 ---
 
 ### Deutsch (kurz)
-Claude Code vergisst nach jedem Chat alles. MemoryVault Lite lädt beim Start deine Regeln, die Projektübersicht und die letzten Sessions aus einem Obsidian-Vault. Die Einrichtung steht oben. Die **Vollversion auf Deutsch**, mit Profil „Über mich“, Installer und Anleitung, gibt es [hier](https://gum.co/u/oqfdogoi).
+Claude Code vergisst nach jedem Chat alles. MemoryVault Lite lädt beim Start deine Regeln, die Projektübersicht und die letzten Sessions aus einem Obsidian-Vault. Die Einrichtung steht oben. Die **Vollversion auf Deutsch**, mit Profil „Über mich“, Installer und Anleitung, gibt es [hier](https://taberfin.gumroad.com/l/memoryvault).
 
 ---
 
