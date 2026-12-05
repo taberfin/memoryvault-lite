@@ -1,9 +1,9 @@
 # Rules for this memory
 
-This folder is Claude's long-term memory. At the start of every Claude Code chat, this file, `Overview.md` and the latest session notes are loaded automatically.
+This folder is Claude's long-term memory. At the start of every Claude Code chat, this file, `Overview.md` and the result of the last session are loaded automatically; all other notes appear as a one-line index and are opened on demand. The whole start context stays under ~9,600 bytes.
 
 ## Structure
-- `Overview.md` – active projects, key decisions, open items, latest sessions
+- `Overview.md` – active projects and open items only (keep it under ~2,300 characters)
 - `Sessions/` – one log per working session: `YYYY-MM-DD – Short topic.md`
 
 ## Session note
@@ -13,6 +13,7 @@ For every session with real work (not a quick one-off question), create a note i
 ---
 date: YYYY-MM-DD
 tags: [session]
+summary: One sentence on what came out of it (shown in the index)
 ---
 # Topic
 ## Goal
@@ -23,7 +24,11 @@ tags: [session]
 ```
 
 ## At the end of every session
-- Update `Overview.md`: link the new session, update open items, remove finished ones
+- Set `summary:` in the session note
+- Update `Overview.md`: update open items, remove finished ones. No session lists – the index does that
+
+## Keep it compact
+- If the start context says "truncated", or once a week: run `/memoryvault-lite:tidy`
 
 ## Style
 - Concise, bullet points over prose
