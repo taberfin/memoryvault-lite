@@ -80,7 +80,9 @@
   <h2>FAQ</h2>
   <dl>
     <dt>Is anything uploaded?</dt>
-    <dd>No. The hook only reads local files and has no network access. What it prints becomes part of the Claude Code session, like anything else you type.</dd>
+    <dd>No. The hook makes no network calls and installs nothing. It reads your notes, writes a small start marker per session to <code>~/.claude/memoryvault/state</code> (deleted after 14 days), and runs <code>~/.claude/memoryvault/config</code> as shell code if that file exists (the full version keeps its settings there), so keep that file writable only by you. What it prints becomes part of the Claude Code session, like anything else you type.</dd>
+    <dt>What should go in the vault?</dt>
+    <dd>Only notes you trust. Loaded notes become standing context, and the hook tells Claude to follow the vault's <code>CLAUDE.md</code>, so don't paste untrusted text from the web into it.</dd>
     <dt>Do I need Obsidian?</dt>
     <dd>No. Any editor works. Obsidian just makes browsing and linking the notes nicer.</dd>
     <dt>What if my notes folder is on an external drive?</dt>
