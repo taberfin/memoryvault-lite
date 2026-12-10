@@ -104,7 +104,9 @@ Once the hook is running, try these in a new chat:
 
 ## What it does on your machine
 
-- Runs one local `bash` script at the start of each chat. It only **reads** `CLAUDE.md`, `Overview.md` and the newest files in `Sessions/` from the folder you choose, and prints them.
+- Runs one local `bash` script at the start of each chat. It reads `CLAUDE.md`, `Overview.md`, the newest files in `Sessions/` and the note summaries from the folder you choose, and prints them.
+- Besides reading, it writes a small start marker per session to `~/.claude/memoryvault/state` and deletes its own markers after 14 days. If `~/.claude/memoryvault/config` exists (the full version keeps its settings there), the script runs it as shell code – keep that file writable only by you.
+- Loaded notes become standing context, and the hook tells Claude to follow the vault's `CLAUDE.md`. Only keep notes you trust in the vault.
 - No network access, no telemetry, no data collection. Nothing leaves your computer except what Claude Code itself sends to the model as part of the chat.
 - Notes are only written by Claude, following the rules in your `CLAUDE.md` – you can read and edit every file.
 
