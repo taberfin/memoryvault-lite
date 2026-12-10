@@ -79,6 +79,11 @@ If your vault is not at `~/Documents/Claude-Memory`, edit the `VAULT=` line at t
 
 Optional: open the folder in [Obsidian](https://obsidian.md) as a vault to browse and link your notes.
 
+## Check it works
+
+1. Run `/hooks` in Claude Code and look for a `SessionStart` entry from memoryvault-lite.
+2. Open a fresh chat and ask: *"What's in my Overview.md?"* If Claude answers without reading a file first, the hook fired. If it has to go looking, it didn't, usually because the vault path is wrong (see Troubleshooting).
+
 ## What's new in 1.1
 - **Compact memory:** instead of dumping the last 3 sessions, the hook loads the last result plus a one-line index of every note, so the vault can grow for months without eating your context. Claude Code shows hook output above ~10,000 characters only as a short preview – 1.1 always stays below that.
 - **Folder-aware:** notes that mention the folder you're working in are listed first.
